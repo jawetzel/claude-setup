@@ -67,7 +67,9 @@ adapter, and only `composition/` imports it.
 ## Deciding where a concept goes
 
 **The module map** in the project's `CLAUDE.md` lists every module with one line for what it owns
-and one for what it leaves to others. Read it before placing anything.
+and one for what it leaves to others. Read it before placing anything. Where the project has
+none, the change creating its first module writes one. The map records the modules only, never how
+they were decided.
 
 At planning, before the first file of a new entity, port or vendor adapter, ask in order:
 
@@ -115,9 +117,11 @@ framework calls it. It holds two edge jobs only: assigning the request id per `e
 and the cheap session pre-filter. The authoritative auth check stays in each handler and action,
 because a change to what the middleware covers silently drops coverage.
 
-**Mid-migration projects:** the gates describe modules only, so code still in top-level
-`domain/`, `application/` or `infrastructure/` folders fails them until it moves. Move one whole
-capability at a time, and never add to the old layers.
+**A project still in layers:** modules are the target. A new capability starts as a module, and
+nothing new goes into top-level `domain/`, `application/` or `infrastructure/`. Existing code moves
+one whole capability at a time, as a change of its own the user agreed to, never folded into a
+feature. Where the project's gates describe only layers, the change creating the first module adds
+the module boundaries to them.
 
 ## Ports
 
