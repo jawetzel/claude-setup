@@ -1,0 +1,92 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "Edit(**/CLAUDE.md)",
+      "Edit(**/MEMORY.md)",
+      "Write(**/MEMORY.md)",
+      "mcp__playwright__*",
+      "mcp__playwright-mobile__*"
+    ],
+    "deny": [
+      "Read(**/appsettings.json)",
+      "Read(**/appsettings.*.json)",
+      "Edit(**/appsettings.json)",
+      "Edit(**/appsettings.*.json)",
+      "Read(**/.env*)",
+      "Edit(**/.env*)"
+    ],
+    "additionalDirectories": [
+      "C:\\Repo"
+    ]
+  },
+  "model": "opus",
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "stripe@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-code-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-code"
+      }
+    }
+  },
+  "feedbackDrafts": "off",
+  "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "remote": {
+    "defaultEnvironmentId": "env_01TA631YekTGZEBRURwo6R98"
+  },
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(npx tsx --env-file=.env.local scripts/eval/copy-eval.ts:*) — calls real Anthropic API and costs real money per README; keep confirmable rather than auto-approved",
+      "Bash(mongorestore:*) and Bash(mongodump:*) targeting anything other than a local/dev connection string — shell history shows frequent use; scope destructive restores to require confirmation"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: MongoDB Atlas (managed, shared with sibling project Fippix); Cloudflare (DNS for makersknot.com)",
+      "**Repository visibility**: Private — OdinOwns/makersknot (confirmed via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: `.env.local` and `.env*` files (gitignored, except `.env.example`); ANTHROPIC_API_KEY read from environment for eval:copy script",
+      "**Default / protected branches**: Default branch `main`; no classic branch protection listed and rulesets not queryable here — treat `main` as protected out of caution",
+      "**CI/CD deploy targets**: Render (Web Service, deploys from repo root) — per CLAUDE.md",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo (OdinOwns/makersknot) and its origin remote only",
+      "**Trusted internal domains**: makersknot.com and its subdomains (images.makersknot.com, stores.makersknot.com, www.makersknot.com, wtest.makersknot.com) — this project's own hosted domains per usage evidence",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: api-m.sandbox.paypal.com (PayPal sandbox), makersknot.onrender.com (Render deploy target) — per usage evidence",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: `.env.local` and any `.env*` file (excluding `.env.example`) — credentials; shopper/maker PII in the Mongo commerce collections; Stripe/PayPal keys and plan ids — share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace/host containing `prod` or `production` as a whole word/segment; note the shared Fippix Mongo Atlas cluster and Stripe/PayPal accounts are reused across projects — treat as sensitive shared infrastructure, not exclusively this project's",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (Makers Knot craft-commerce SaaS, Next.js/MongoDB/Render)",
+      "**Trusted repo**: C:\\Repo\\Ohmycrafty\\makersknot (OdinOwns/makersknot, private) and its origin remote",
+      "**Org-specific CLIs**: None configured",
+      "routine under this repo's working tree (C:\\Repo\\Ohmycrafty\\makersknot) is the scoped default for file and npm-script actions"
+    ]
+  }
+}
