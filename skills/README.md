@@ -22,6 +22,7 @@ into a fixed sequence. Pick what a project needs and leave the rest.
 | `testing-protocol` | Decide unit against E2E, where tests go, and enforce the green gate. |
 | `smoke-test` | Seed, walk the smoke plan in a real browser, record pass or fail with evidence. |
 | `ux-heuristics` | Usability bar for any view or flow: Krug, Nielsen's 10, severity ratings, dark patterns, WCAG. Third-party (MIT, wondelai). |
+| `architecture-setup` | Scaffold the hexagonal modular monolith in any language and write the import-graph and lint gates that hold it: location, layers, module order, data ownership, client boundary, port size, test rings, dead code. |
 
 **`ux-heuristics` is split across both tiers.** Its *principles* are distilled into
 `../rules/ux.md`, which is `@import`ed and always in force while a view is written. The *skill*

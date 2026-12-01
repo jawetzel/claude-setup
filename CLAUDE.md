@@ -30,6 +30,10 @@ any project. Write it this way on the first draft, before being asked.
 - Where an existing file uses a heavier style, follow this instruction over the
   surrounding style and say so.
 
+## Architecture
+- Server code follows `rules/architecture.md`: modules in one import order, each table opened only by its owning module.
+- A new project, or one gaining its first module, is scaffolded and gated with the `architecture-setup` skill before feature work starts.
+
 ## Testing
 
 What a test is for, decided before where it goes. A test earns its place by pinning a decision

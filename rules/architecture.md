@@ -64,6 +64,36 @@ adapter, and only `composition/` imports it.
 - **The kernel grows by rule-of-three.** Something two modules share belongs to one of them and is
   exported from its `index.ts`.
 
+### Module order
+
+The project lists its modules lowest first, and a module imports only modules below it. Type-only
+imports count: a borrowed type couples as surely as a call. A lower module needing a higher one
+declares a port in its own `ports/`; the higher module implements it and composition hands it in.
+The list lives in the dependency-graph config and the module map follows its order.
+
+Composition builds in the same order. Where a lower module needs records a higher module owns,
+that owner exports a `createXRecords(kernel)` from `module.ts`: its adapters over its own storage,
+taking no module. Composition builds every records object first, then the modules, so nothing in
+the container is looked up late.
+
+### Data ownership
+
+Each table or collection has exactly one owning module, and only that module's adapters open it:
+reads and writes alike, with no co-writer or reader exceptions. The owner runs **every** query on
+its records, including queries on fields whose meaning another module decides. That other module
+decides what to write and calls the owner's records API to write it.
+
+- **Where the meaning lives elsewhere,** the owner exposes a records port shaped for that caller
+  (`InvoiceRecords`, `connectRecord`), and the caller's rules stay in the caller.
+- **The ownership map is code**, beside the lint rule that reads it, so the record and the check
+  cannot drift. A new module joins it in the change creating it, even owning nothing.
+- **Shared plumbing the kernel owns** (a delivery log, job locks) is listed under `kernel`.
+- **A permanent exception is a named list of files**, each with the reason it exists, such as
+  test-support routes that plant fixtures across every module. Exempting a folder or pattern lets
+  the next file in for free.
+- **Moving data to change ownership is a migration, never a refactor.** Code moves to its owner
+  first; the data moves only when the user asks for it as its own change.
+
 ## Deciding where a concept goes
 
 **The module map** in the project's `CLAUDE.md` lists every module with one line for what it owns
@@ -76,7 +106,9 @@ At planning, before the first file of a new entity, port or vendor adapter, ask 
 1. **Does an existing module's "Owns" line cover it without growing an "and"?** It goes there. Stop.
 2. **Does it have its own lifecycle**, states it moves through that nothing else cares about?
 3. **Does it bring its own external system?** A new vendor almost always means a new module.
-4. **Is it the only writer of its data?**
+4. **Is it the only writer of its data?** A capability that only writes fields on another
+   module's records owns no data, and stays in or beside that owner unless the other answers
+   carry it.
 5. **Deletion test:** could the product drop it, leaving everything else working after wiring
    changes only?
 6. **Does it change for different reasons**, or on a different cadence, than its neighbour?
@@ -102,6 +134,17 @@ inside a module, so foldering within a layer is free.
 `application` to `domain`, with `infrastructure` depending inward onto `ports`. Where the project
 ships `.dependency-cruiser.cjs` this is machine-enforced. **Never weaken a rule to reach green:** one
 relaxed the first time it fires never constrains anything again.
+
+**Two gates split the work.** The dependency-graph checker owns everything an import edge shows:
+file location, layer direction, the public surface, module order, the client boundary, vendor
+packages, dead code. The linter owns what the syntax shows and the graph cannot: environment
+reads, data ownership (which table name a call opens), port size, client state, and size. The
+`architecture-setup` skill scaffolds this shape and lists the full rule set, in any language.
+
+- **Every rule is probed once.** Plant a violation, watch it fire, remove it. A rule that cannot
+  fire passes vacuously forever.
+- **A new rule over existing code** starts as a warning with a count, ratchets down, and becomes an
+  error at zero. It never sits at warn indefinitely.
 
 **Framework APIs: verify against the installed source rather than recall.** Confirm the signature
 in `node_modules/` first. Majors ship breaking changes faster than training data tracks them, and
